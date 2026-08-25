@@ -20,7 +20,7 @@ function get(path) {
     const root = await get('/');
     const health = await get('/health');
 
-    if (root.status !== 200 || !root.body.includes('Hello from DevOps Training')) {
+    if (root.status !== 200 || !root.body.includes('Hello from SAP Scholar DevOps Training')) {
       throw new Error(`Unexpected root response: ${root.status} ${root.body}`);
     }
     if (health.status !== 200 || health.body !== 'ok') {

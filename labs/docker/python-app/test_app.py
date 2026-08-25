@@ -25,7 +25,7 @@ def main():
     try:
         status, body = get("/")
         assert status == 200, f"root status {status}"
-        assert "Hello from DevOps Training" in body, f"root body {body!r}"
+        assert "Hello from SAP Scholar DevOps Training" in body, f"root body {body!r}"
 
         status, body = get("/health")
         assert status == 200, f"health status {status}"
