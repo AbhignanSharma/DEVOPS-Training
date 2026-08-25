@@ -1,0 +1,12 @@
+{
+  "name": "devops-training-node-app",
+  "version": "1.0.0",
+  "description": "Minimal Hello World app for the SAP Scholar DevOps training",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node test.js",
+    "build": "echo \"No build step needed for this simple app\" && exit 0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,53 @@
+// Jenkinsfile — a simple declarative pipeline (BONUS / reference material).
+//
+// This is NOT part of the main agenda (we use GitHub Actions for the live
+// hands-on). It's here so scholars can see that the SAME pipeline concepts —
+// trigger, build, test, deploy — apply in Jenkins too, just with different syntax.
+//
+// Compare this side-by-side with .github/workflows/ci.yml: same stages,
+// different tool.
+
+pipeline {
+    // Where the pipeline runs. 'any' = any available Jenkins agent.
+    agent any
+
+    stages {
+        // ── BUILD STAGE ──────────────────────────────
+        stage('Build') {
+            steps {
+                echo 'Installing dependencies...'
+                dir('labs/docker/node-app') {
+                    sh 'npm install'
+                }
+            }
+        }
+
+        // ── TEST STAGE ───────────────────────────────
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                dir('labs/docker/node-app') {
+                    sh 'npm test'
+                }
+            }
+        }
+
+        // ── DOCKER BUILD STAGE ───────────────────────
+        stage('Docker Build') {
+            steps {
+                echo 'Building the container image...'
+                sh 'docker build -t training-node-app:jenkins labs/docker/node-app'
+            }
+        }
+    }
+
+    // Runs at the end regardless of success/failure — good for notifications.
+    post {
+        success {
+            echo 'Pipeline succeeded! The artifact is built and tested.'
+        }
+        failure {
+            echo 'Pipeline failed — check the stage logs above.'
+        }
+    }
+}
