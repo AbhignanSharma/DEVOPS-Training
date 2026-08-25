@@ -14,7 +14,7 @@ class Handler(BaseHTTPRequestHandler):
             self._respond(200, "ok")
             return
         host = os.environ.get("HOSTNAME", "local")
-        self._respond(200, f"Hello from DevOps Training! (Python) — host: {host}\n")
+        self._respond(200, f"Hello from DevOps Training! (Python) v2 — host: {host}\n")
 
     def _respond(self, status, body):
         self.send_response(status)
