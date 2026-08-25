@@ -13,7 +13,8 @@ const server = http.createServer((req, res) => {
     return;
   }
   res.writeHead(200, { 'Content-Type': 'text/plain' });
-  res.end(`Hello from DevOps Training! (Node.js) — host: ${process.env.HOSTNAME || 'local'}\n`);
+  res.end(`Hello from DevOps Training! (Node.js) v2 — host: ${process.env.HOSTNAME || 'local'}\n`);
+
 });
 
 server.listen(PORT, () => {
