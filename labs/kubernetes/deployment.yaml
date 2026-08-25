@@ -1,0 +1,38 @@
+# Kubernetes Deployment — declares the DESIRED STATE for our app.
+# "I want 3 replicas of this container running at all times."
+# Kubernetes continuously works to make reality match this file.
+#
+# Uses the Node image built in the Docker lab. For a trainer-machine demo with
+# Docker Desktop's Kubernetes, a locally-built image (imagePullPolicy: Never)
+# works without any registry. See DEMO-SCRIPT.md for the exact steps.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-devops
+  labels:
+    app: hello-devops
+spec:
+  replicas: 1                 # start with 1; we'll scale to 3 live in the demo
+  selector:
+    matchLabels:
+      app: hello-devops
+  template:
+    metadata:
+      labels:
+        app: hello-devops
+    spec:
+      containers:
+        - name: hello-devops
+          image: training-node-app:demo
+          imagePullPolicy: Never   # use the locally-built image, don't pull from a registry
+          ports:
+            - containerPort: 8080
+          # Liveness probe: K8s uses this to know if the container is healthy.
+          # If it fails, Kubernetes restarts the pod (self-healing).
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 10

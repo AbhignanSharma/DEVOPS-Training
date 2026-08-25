@@ -1,0 +1,2 @@
+# No third-party dependencies — this app uses only the Python standard library.
+# File kept so the "resolve dependencies" pipeline step has something to run against.
